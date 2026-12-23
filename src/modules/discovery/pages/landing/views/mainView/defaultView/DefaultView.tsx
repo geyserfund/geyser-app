@@ -70,10 +70,7 @@ export const DefaultView = () => {
           goalReached: false,
         },
         pagination: { take: FEATURED_PROJECTS_QUERY_TAKE },
-        orderBy: [
-          { direction: OrderByDirection.Desc, field: ProjectsOrderByField.Balance },
-          { direction: OrderByDirection.Desc, field: ProjectsOrderByField.LaunchedAt },
-        ],
+        orderBy: [{ direction: OrderByDirection.Desc, field: ProjectsOrderByField.LaunchedAt }],
       },
     },
   })
