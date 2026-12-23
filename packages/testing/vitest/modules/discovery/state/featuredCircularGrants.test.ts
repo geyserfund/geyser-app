@@ -92,14 +92,14 @@ afterEach(() => {
 const render = () => act(() => root.render(createElement(ChakraProvider, null, createElement(DefaultView))))
 
 describe('Homepage live Circular Grants', () => {
-  it('requests ranked candidates and shows the top three projects below 100% funded', () => {
+  it('requests newest launches first and shows the first three projects below 100% funded', () => {
     mocks.result = {
       data: {
         projectsGet: {
           projects: [
             { name: 'already-over', fundingSummary: { percentageFunded: 117 } },
             { name: 'already-funded', fundingSummary: { percentageFunded: 100 } },
-            { name: 'z-highest-open', fundingSummary: { percentageFunded: 80 } },
+            { name: 'z-newest-open', fundingSummary: { percentageFunded: 20 } },
             { name: 'a-second-open', fundingSummary: { percentageFunded: 45 } },
             { name: 'm-third-open', fundingSummary: { percentageFunded: 0 } },
             { name: 'fourth-open', fundingSummary: { percentageFunded: 12 } },
@@ -113,14 +113,11 @@ describe('Homepage live Circular Grants', () => {
         input: {
           where: { isCircularGrant: true, status: 'active', goalReached: false },
           pagination: { take: 20 },
-          orderBy: [
-            { direction: 'desc', field: 'balance' },
-            { direction: 'desc', field: 'launchedAt' },
-          ],
+          orderBy: [{ direction: 'desc', field: 'launchedAt' }],
         },
       },
     })
-    expect(container.textContent).toBe('z-highest-open,a-second-open,m-third-open')
+    expect(container.textContent).toBe('z-newest-open,a-second-open,m-third-open')
   })
 
   it('shows loading while the live projects query is pending', () => {
